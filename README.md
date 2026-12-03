@@ -52,3 +52,10 @@ Returns a string.
 ### `splitUptime(ms, options?)`
 
 Lower-level helper. Returns an array of `{ unit, value }` objects in the requested unit order, with the same clamping and flooring rules as `formatUptime`.
+
+## Design notes
+
+The window stores values eagerly rather than keeping running aggregates. Running
+sums drift with floating point over long streams, and recomputing from a small
+buffer is cheap enough that the drift is not worth the speed.
+
